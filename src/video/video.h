@@ -35,6 +35,8 @@
 
 #define INITIAL_DECODER_BUFFER_SIZE (256*1024)
 
+extern DECODER_RENDERER_CALLBACKS decoder_callbacks_pipe;
+
 #ifdef HAVE_X11
 int x11_init(bool vdpau, bool vaapi);
 extern DECODER_RENDERER_CALLBACKS decoder_callbacks_x11;

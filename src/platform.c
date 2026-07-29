@@ -102,6 +102,9 @@ enum platform platform_check(char* name) {
   if (strcmp(name, "fake") == 0)
     return FAKE;
 
+  if (strcmp(name, "pipe") == 0)
+    return PIPE;
+
   return 0;
 }
 
@@ -176,6 +179,8 @@ DECODER_RENDERER_CALLBACKS* platform_get_video(enum platform system) {
   case RK:
     return (PDECODER_RENDERER_CALLBACKS) dlsym(RTLD_DEFAULT, "decoder_callbacks_rk");
   #endif
+  case PIPE:
+    return &decoder_callbacks_pipe;
   }
   return NULL;
 }
@@ -183,6 +188,7 @@ DECODER_RENDERER_CALLBACKS* platform_get_video(enum platform system) {
 AUDIO_RENDERER_CALLBACKS* platform_get_audio(enum platform system, char* audio_device) {
   switch (system) {
   case FAKE:
+  case PIPE:
       return NULL;
   #ifdef HAVE_SDL
   case SDL:
@@ -251,6 +257,8 @@ char* platform_name(enum platform system) {
     return "SDL2 (software decoding)";
   case FAKE:
     return "Fake (no a/v output)";
+  case PIPE:
+    return "Pipe (raw ES sink)";
   default:
     return "Unknown";
   }

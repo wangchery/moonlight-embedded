@@ -86,6 +86,7 @@ include_directories("${PROJECT_BINARY_DIR}")
 add_subdirectory(libgamestream)
 
 add_executable(moonlight ${SRC_LIST})
+target_sources(moonlight PRIVATE ./src/video/pipe.c)
 target_link_libraries(moonlight m)
 target_link_libraries(moonlight gamestream)
 
